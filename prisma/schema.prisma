@@ -1,0 +1,43 @@
+// 👆 This file defines your database structure
+// Like a blueprint for your database tables
+
+generator client {
+  provider = "prisma-client-js"
+  // 👆 Tells Prisma to generate JavaScript/TypeScript client
+  // This is what allows us to write prisma.user.findMany() etc.
+}
+
+datasource db {
+  provider = "postgresql"
+  // 👆 We are using PostgreSQL database
+  url      = env("DATABASE_URL")
+  // 👆 env("DATABASE_URL") reads from your .env.local file
+  // If prisma 7 Never hardcode the database URL here!
+  // ⚠️ No url here anymore in Prisma 7!
+  // URL is now configured in prisma.config.ts
+}
+
+// User table definition
+model User {
+  id        String   @id @default(cuid())
+  // 👆 id — primary key, auto-generated unique string
+  // cuid() — generates IDs like "clh1234abcd" — more secure than numbers
+
+  name      String
+  // 👆 name column — required text field
+
+  email     String   @unique
+  // 👆 email — must be unique, no two users can have same email
+
+  password  String
+  // 👆 password — stores hashed password (never plain text!)
+
+  role      String   @default("User")
+  // 👆 role — defaults to "User" if not specified
+
+  createdAt DateTime @default(now())
+  // 👆 createdAt — automatically set to current time when user created
+
+  updatedAt DateTime @updatedAt
+  // 👆 updatedAt — automatically updated every time record changes
+}
